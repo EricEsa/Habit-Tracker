@@ -284,28 +284,28 @@ Voraussetzung: Python 3.11 oder neuer ist installiert.
 
 Windows (PowerShell)
   1. python --version               (pruefen, ob Python installiert ist)
-  2. cd project
-  3. python -m venv venv
-  4. .\venv\Scripts\Activate.ps1
+  2. git clone https://github.com/EricEsa/Habit-Tracker.git
+  3. cd Habit-Tracker
+  4. python -m venv venv
+  5. .\venv\Scripts\Activate.ps1
      (bei Fehlermeldung zur Skriptausfuehrung einmalig:
       Set-ExecutionPolicy -Scope CurrentUser RemoteSigned)
-  5. pip install -r requirements.txt
-  6. copy .env.example .env
-  7. In der .env einen SECRET_KEY eintragen, erzeugbar mit:
-     python -c "import secrets; print(secrets.token_hex(32))"
-  8. python seed.py               (optional: Demo-Daten anlegen)
-  9. flask run
-  10. Im Browser http://127.0.0.1:5000 oeffnen
+  6. pip install -r requirements.txt
+  7. $secret = python -c "import secrets; print(secrets.token_hex(32))"
+  8. "SECRET_KEY=$secret" | Out-File -Encoding ascii .env
+  9. python seed.py               (optional: Demo-Daten anlegen)
+  10. flask run
+  11. Im Browser http://127.0.0.1:5000 oeffnen
 
 macOS
   1. python3 --version
-  2. cd project
-  3. python3 -m venv venv
-  4. source venv/bin/activate
-  5. pip install -r requirements.txt
-  6. cp .env.example .env
-  7. SECRET_KEY wie oben erzeugen und in .env eintragen
-  8. python seed.py               (optional)
+  2. git clone https://github.com/EricEsa/Habit-Tracker.git
+  3. cd Habit-Tracker
+  4. python3 -m venv venv
+  5. source venv/bin/activate
+  6. pip install -r requirements.txt
+  7. echo "SECRET_KEY=$(python3 -c 'import secrets; print(secrets.token_hex(32))')" > .env
+  8. python3 seed.py               (optional)
   9. flask run
   10. Im Browser http://127.0.0.1:5000 oeffnen
 
